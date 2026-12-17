@@ -10,7 +10,7 @@
   :root { --paper:#ECE2D0; --ink:#1C1917; --red:#C7331F; --mute:#6B6359; --line:rgba(28,25,23,.22); }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { background:var(--paper); }
-  body { background:var(--paper); color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; overflow-x:hidden; }
+  body { background:var(--paper); color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; overflow-x:hidden; overflow-x:clip; }
   img { display:block; user-select:none; -webkit-user-drag:none; }
 
   header { position:fixed; inset:0 0 auto 0; height:72px; display:flex; align-items:center; justify-content:space-between;
@@ -19,14 +19,16 @@
   .part { font:500 13px/1 Archivo,sans-serif; letter-spacing:2px; color:var(--mute); }
 
   /* hero */
-  .hero { height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; position:relative; }
+  .hero { height:100vh; height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; position:relative; }
   .hero .t1 { width:min(560px,70vw); } .hero .t2 { width:min(380px,48vw); } .hero .t3 { width:min(820px,88vw); margin-top:8px; }
   .scroll-hint { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); font:600 11px Archivo; letter-spacing:3px; color:var(--mute); text-align:center; }
   .scroll-hint i { display:block; width:1px; height:36px; background:var(--mute); margin:10px auto 0; transform-origin:top; animation:hint 1.8s ease-in-out infinite; }
   @keyframes hint { 0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(0); transform-origin:bottom} }
 
   /* pinned stage */
-  .stage { height:100vh; position:relative; overflow:hidden; }
+  /* sticky stage: layout exists before JS/images load, compositor-driven on iOS (no pin jump) */
+  .track { position:relative; height:620vh; height:620svh; }
+  .stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
   .stage-inner { position:absolute; inset:72px 0 0 0; display:grid; grid-template-columns:minmax(300px,34%) 1fr; align-items:center; padding:0 64px; }
   .copy { position:relative; height:360px; }
   .step { position:absolute; inset:0; opacity:0; }
@@ -38,7 +40,7 @@
   .progress b.on { width:48px; background:var(--red); opacity:1; }
 
   .bwrap { display:flex; justify-content:center; align-items:center; height:100%; }
-  .building { position:relative; aspect-ratio:934/772; width:min(100%, calc((100vh - 140px) * 934 / 772)); }
+  .building { position:relative; aspect-ratio:934/772; width:min(100%, calc((100vh - 140px) * 934 / 772)); width:min(100%, calc((100svh - 140px) * 934 / 772)); }
   .building > img { position:absolute; }
   .layer { inset:0; width:100%; height:100%; }
   .tiles { position:absolute; inset:0; }
@@ -54,7 +56,7 @@
     .stage-inner { grid-template-columns:1fr; grid-template-rows:auto 1fr; padding:16px; align-items:start; }
     .copy { height:210px; order:2; } .step h2 { font-size:44px; margin:8px 0 10px; } .step p { font-size:15px; line-height:25px; }
     .progress { bottom:-24px; } .guide-v { display:none; }
-    .building { width:min(100%, calc((100vh - 360px) * 934 / 772)); }
+    .building { width:min(100%, calc((100vh - 360px) * 934 / 772)); width:min(100%, calc((100svh - 360px) * 934 / 772)); }
   }
 </style>
 </head>
@@ -68,6 +70,7 @@
   <div class="scroll-hint">SCROLL<i></i></div>
 </section>
 
+<div class="track" id="track">
 <section class="stage" id="stage">
   <div class="stage-inner">
     <div class="copy">
@@ -95,6 +98,7 @@
     <img class="g" src="img/text05.png" alt="네 시대, 네 팀, 하나의 무대.">
   </div>
 </section>
+</div>
 
 <section class="outro">PART II — COMING SOON</section>
 
@@ -117,6 +121,7 @@ const els = EL.map(([id, x, y, w, h]) => {
 });
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 const steps = [...document.querySelectorAll(".step")], bars = [...document.querySelectorAll(".progress b")];
 const setStep = i => { bars.forEach((x, k) => x.classList.toggle("on", k === i)); };
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -171,7 +176,7 @@ function build(tiles) {
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
-      trigger: "#stage", start: "top top", end: "+=520%", pin: true, scrub: 0.6, invalidateOnRefresh: true,
+      trigger: "#track", start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true,
       onUpdate: s => setStep(s.progress < .3 ? 0 : s.progress < .55 ? 1 : 2)
     }
   });

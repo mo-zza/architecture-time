@@ -132,14 +132,13 @@
     </div></div>
   </div>
   <div class="guide-v"></div>
-  <div class="pbox" id="pbg"><img class="full" src="img/poster_bg.jpg" alt=""></div>
+  <div class="pbox" id="pbg"><img class="full" src="img/poster_lines.png" alt=""></div>
   <div class="pbox" id="ptop">
     <img src="img/text01.png" alt="" style="left:19.531%;top:2.279%;width:61.035%">
     <img src="img/text02.png" alt="" style="left:29.297%;top:6.510%;width:41.016%">
     <img src="img/text03.png" alt="" style="left:5.371%;top:11.068%;width:91.797%">
     <img src="img/text04.png" alt="" style="left:12.891%;top:75.586%;width:75.195%">
     <img src="img/text05.png" alt="" style="left:26.660%;top:81.120%;width:47.266%">
-    <img class="full" id="pfull" src="img/poster.jpg" alt="ARCHITECTURE PART I — TIME 時代錯誤 포스터">
   </div>
 </section>
 </div>
@@ -307,8 +306,7 @@ function build(tiles) {
   tl.to(".copy, .guide-v", { opacity: 0, duration: .4 }, L[2])
     .to("#building", { scale: () => slot().s, x: () => slot().x, y: () => slot().y, duration: 1, ease: "power2.inOut" }, L[2])
     .to("#pbg", { opacity: 1, duration: .8 }, L[2] + .1)
-    .to("#ptop img:not(#pfull)", { opacity: 1, duration: .6, stagger: .08 }, L[2] + .55)
-    .to("#pfull", { opacity: 1, duration: .5 }, L[2] + 1.35);
+    .to("#ptop img", { opacity: 1, duration: .6, stagger: .08 }, L[2] + .55);
   tl.shiftChildren(H).to({}, { duration: .5 }); // hold on the poster at the end
 
   if (reduce) { tl.progress(1); return; }

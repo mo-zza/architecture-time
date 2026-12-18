@@ -27,7 +27,7 @@
 
   /* pinned stage */
   /* sticky stage: layout exists before JS/images load, compositor-driven on iOS (no pin jump) */
-  .track { position:relative; height:620vh; height:620svh; }
+  .track { position:relative; height:900vh; height:900svh; }
   .stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
   .stage-inner { position:absolute; inset:72px 0 0 0; display:grid; grid-template-columns:minmax(300px,34%) 1fr; align-items:center; padding:0 64px; }
   .copy { position:relative; height:360px; }
@@ -62,7 +62,7 @@
   .t-intro { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:120px 24px; }
   .t-intro h2 { font:900 clamp(56px,9vw,128px)/1.08 "Noto Serif KR",serif; margin:18px 0 28px; }
   .t-intro p { font-size:clamp(16px,1.5vw,21px); line-height:1.6; color:#a1a1a6; }
-  .hl-track { height:320vh; height:320svh; position:relative; }
+  .hl-track { height:400vh; height:400svh; position:relative; }
   .hl { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:36px; padding-top:72px; }
   .hl h3 { font:900 clamp(34px,4.4vw,60px)/1.1 "Noto Serif KR",serif; padding:0 max(24px, calc((100vw - 1200px) / 2)); }
   .hl-row { display:flex; gap:24px; padding:0 max(24px, calc((100vw - 1200px) / 2)); will-change:transform; }
@@ -74,7 +74,7 @@
   .mem li { display:flex; gap:10px; align-items:baseline; }
   .mem span { color:#a1a1a6; font:expanded 600 .72em Archivo,sans-serif; letter-spacing:.08em; text-transform:uppercase; min-width:7.4em; text-align:right; }
   .mem b { font-weight:700; white-space:nowrap; }
-  .tm-track { height:240vh; height:240svh; position:relative; }
+  .tm-track { height:300vh; height:300svh; position:relative; }
   .tm { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(14px,3vh,36px); padding-top:72px; }
   .tm-era { font:italic 900 clamp(64px,15vh,190px)/1 "Noto Serif",serif; color:transparent; -webkit-text-stroke:1.5px rgba(245,245,247,.55); white-space:nowrap; }
   .tm-obj { width:min(48vw, 440px); max-height:32vh; object-fit:contain; filter:drop-shadow(0 40px 60px rgba(0,0,0,.7)); }
@@ -231,6 +231,9 @@ gsap.set(steps[0], { opacity: 1 }); setStep(0);
 els.forEach(e => gsap.set(e.im, { opacity: 0 }));
 buildTiles().then(build);
 
+const TM_REST = 1.7 / 2.7;
+const row = document.getElementById("hlrow"), travel = () => row.scrollWidth - innerWidth;
+const cardStops = () => [...row.children].map(c => gsap.utils.clamp(0, 1, (c.offsetLeft - (innerWidth - c.offsetWidth) / 2) / travel()));
 // teams: page turns dark, headline rises, highlight cards slide sideways, close-ups zoom out
 const ink = "#000", paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
 const hdr = document.querySelector("header");
@@ -243,15 +246,15 @@ gsap.fromTo([document.documentElement, document.body], { backgroundColor: ink },
 if (!reduce) {
   gsap.from(".t-intro > *", { opacity: 0, y: 60, stagger: .12, ease: "power2.out",
     scrollTrigger: { trigger: ".t-intro", start: "top 75%", end: "center center", scrub: true } });
-  gsap.to("#hlrow", { x: () => -(document.getElementById("hlrow").scrollWidth - innerWidth), ease: "none",
+  gsap.to(row, { x: () => -travel(), ease: "none",
     scrollTrigger: { trigger: "#hl", start: "top top", end: "bottom bottom", scrub: .5, invalidateOnRefresh: true } });
-  document.querySelectorAll(".tm-track").forEach(tr => {
+  document.querySelectorAll(".tm-track").forEach(tr => { // rests at TM_REST (everything visible)
     const q = gsap.utils.selector(tr);
     gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: tr, start: "top top", end: "bottom bottom", scrub: .5 } })
       .fromTo(q(".tm-obj"), { scale: 2.1, opacity: .25 }, { scale: 1, opacity: 1, duration: 1 }, 0)
       .fromTo(q(".tm-era"), { xPercent: 18, opacity: 0 }, { xPercent: -18, opacity: 1, duration: 1.6 }, 0)
       .fromTo(q(".tm-copy > *"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .08, duration: .4 }, .55)
-      .to(q(".tm-era, .tm-obj, .tm-copy"), { opacity: 0, y: "-=6vh", duration: .3 }, 1.3);
+      .to(q(".tm-era, .tm-obj, .tm-copy"), { opacity: 0, y: "-=6vh", duration: .3 }, 2.4); // hold 1.0-2.4
   });
 }
 
@@ -302,7 +305,7 @@ function build(tiles) {
   gsap.set(tiles.map(t => t.d), { opacity: 0 });
 
   // sketch -> concrete -> elements -> poster, scrubbed by scroll
-  const L = [0, 2.2, 3.95];
+  const L = [0, 3.4, 6.35]; // concrete 0-2.2, hold, elements, hold, poster
   const H = .8; // hold on the sketch before building starts
   const tl = gsap.timeline({ paused: true, defaults: { ease: "none" },
     onUpdate: () => { const t = tl.time() - H; setStep(t < .05 ? 0 : t <= L[1] ? 1 : 2); } });
@@ -323,11 +326,36 @@ function build(tiles) {
     .to("#building", { scale: () => slot().s, x: () => slot().x, y: () => slot().y, duration: 1, ease: "power2.inOut" }, L[2])
     .to("#pbg", { opacity: 1, duration: .8 }, L[2] + .1)
     .to("#ptop img", { opacity: 1, duration: .6, stagger: .08 }, L[2] + .55);
-  tl.shiftChildren(H).to({}, { duration: .5 }); // hold on the poster at the end
+  tl.shiftChildren(H).to({}, { duration: 1 }); // hold on the poster at the end
+  // resting points: sketch, concrete done, elements done, poster done (scroll settles here)
+  [0, H + 2.25, H + L[1] + 1.75, H + L[2] + 1.5].forEach((t, i) => tl.addLabel("rest" + i, t));
 
   if (reduce) { tl.progress(1); return; }
   // scrubbed by scroll while the sticky stage is in view
   ScrollTrigger.create({ trigger: track, start: "top top", end: "bottom bottom", scrub: .6, animation: tl });
+
+  // page-wide resting points: each scroll gesture settles on the next one so every state can be read.
+  // sketch / concrete / elements / poster, lineup intro, each card, each team's setlist, end of page.
+  const top = el => el.getBoundingClientRect().top + scrollY, span = el => el.offsetHeight - innerHeight;
+  const rests = () => {
+    const pts = [0], T = tl.duration();
+    [0, 1, 2, 3].forEach(i => pts.push(top(track) + tl.labels["rest" + i] / T * span(track)));
+    const intro = document.querySelector(".t-intro");
+    pts.push(top(intro) + (intro.offsetHeight - innerHeight) / 2);
+    const hl = document.getElementById("hl");
+    cardStops().forEach(v => pts.push(top(hl) + v * span(hl)));
+    document.querySelectorAll(".tm-track").forEach(tr => pts.push(top(tr) + TM_REST * span(tr)));
+    pts.push(ScrollTrigger.maxScroll(window));
+    return pts.sort((a, b) => a - b);
+  };
+  let dir = 1;
+  ScrollTrigger.create({ start: 0, end: "max", onUpdate: s => { dir = s.direction; },
+    snap: { snapTo: v => {
+      const max = ScrollTrigger.maxScroll(window), y = v * max, pts = rests();
+      if (pts.some(p => Math.abs(p - y) < 4)) return v; // already resting
+      const t = dir > 0 ? pts.find(p => p > y) : pts.slice().reverse().find(p => p < y);
+      return (t ?? y) / max;
+    }, duration: { min: .3, max: .9 }, delay: .12, ease: "power2.inOut", inertia: false } });
   addEventListener("load", () => ScrollTrigger.refresh());
 }
 </script>

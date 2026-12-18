@@ -21,13 +21,17 @@
   /* hero */
   .hero { height:100vh; height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; position:relative; }
   .hero .t1 { width:min(560px,70vw); } .hero .t2 { width:min(380px,48vw); } .hero .t3 { width:min(820px,88vw); margin-top:8px; }
+  .when { font:expanded 800 clamp(17px,2.2vw,28px)/1 Archivo,sans-serif; letter-spacing:.22em; color:var(--ink); white-space:nowrap; }
+  .hero .when { position:absolute; bottom:clamp(110px,16vh,150px); left:50%; transform:translateX(-50%); }
+  .pbox { container-type:inline-size; }
+  #ptop .when { position:absolute; left:0; right:0; top:87.5%; text-align:center; font-size:3.4cqw; opacity:0; }
   .scroll-hint { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); font:expanded 600 11px Archivo; letter-spacing:3px; color:var(--mute); text-align:center; }
   .scroll-hint i { display:block; width:1px; height:36px; background:var(--mute); margin:10px auto 0; transform-origin:top; animation:hint 1.8s ease-in-out infinite; }
   @keyframes hint { 0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(0); transform-origin:bottom} }
 
   /* pinned stage */
   /* sticky stage: layout exists before JS/images load, compositor-driven on iOS (no pin jump) */
-  .track { position:relative; height:900vh; height:900svh; }
+  .track { position:relative; height:600vh; height:600svh; }
   .stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
   .stage-inner { position:absolute; inset:72px 0 0 0; display:grid; grid-template-columns:minmax(300px,34%) 1fr; align-items:center; padding:0 64px; }
   .copy { position:relative; height:360px; }
@@ -54,18 +58,27 @@
   #pbg { z-index:0; } .stage-inner { z-index:1; } #ptop { z-index:2; opacity:1; } #ptop img { opacity:0; }
   .guide-v { position:absolute; top:0; bottom:0; left:calc(34% + 8px); width:1px; background:var(--line); opacity:.5; }
 
-  .outro { height:60vh; display:flex; align-items:center; justify-content:center; font:expanded 500 12px Archivo; letter-spacing:2px; color:var(--mute); border-top:1px solid var(--line); }
+  .outro { height:160vh; height:160svh; display:flex; align-items:center; justify-content:center; font:expanded 500 12px Archivo; letter-spacing:2px; color:var(--mute); border-top:1px solid var(--line); }
 
   /* teams (dark, Apple-style) */
-  .teams { color:#f5f5f7; }
+  .teams { color:#f5f5f7; padding-bottom:100vh; padding-bottom:100svh; }
   .teams .eb { font:expanded 600 13px Archivo; letter-spacing:2.5px; color:#a1a1a6; }
   .t-intro { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:120px 24px; }
   .t-intro h2 { font:900 clamp(56px,9vw,128px)/1.08 "Noto Serif KR",serif; margin:18px 0 28px; }
   .t-intro p { font-size:clamp(16px,1.5vw,21px); line-height:1.6; color:#a1a1a6; }
-  .hl-track { height:400vh; height:400svh; position:relative; }
-  .hl { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:36px; padding-top:72px; }
+  /* lineup: native horizontal gallery (scroll-snap), page scroll stays free */
+  .hl { padding:clamp(80px,14vh,160px) 0 clamp(60px,10vh,120px); display:flex; flex-direction:column; gap:36px; }
   .hl h3 { font:900 clamp(34px,4.4vw,60px)/1.1 "Noto Serif KR",serif; padding:0 max(24px, calc((100vw - 1200px) / 2)); }
-  .hl-row { display:flex; gap:24px; padding:0 max(24px, calc((100vw - 1200px) / 2)); will-change:transform; }
+  .hl-row { display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain;
+    padding:0 calc((100vw - min(80vw, 860px)) / 2); scrollbar-width:none; }
+  .hl-row::-webkit-scrollbar { display:none; }
+  .card { scroll-snap-align:center; scroll-snap-stop:always; } /* one card per swipe */
+  .hl-nav { display:flex; justify-content:center; align-items:center; gap:18px; }
+  .hl-nav button { width:44px; height:44px; border-radius:50%; border:0; background:#1d1d1f; color:#f5f5f7; font-size:20px; cursor:pointer; transition:opacity .3s; }
+  .hl-nav button:disabled { opacity:.3; cursor:default; }
+  .dots { display:flex; gap:10px; }
+  .dots i { width:8px; height:8px; border-radius:4px; background:#6e6e73; transition:width .3s, background .3s; cursor:pointer; }
+  .dots i.on { width:28px; background:#f5f5f7; }
   .card { flex:0 0 min(80vw, 860px); height:min(70vh, 660px); height:min(70svh, 660px); border-radius:28px; background:#1d1d1f; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
   .card { flex-direction:column; gap:clamp(16px,2.4vh,28px); padding:32px; }
   .card .era { font:italic 900 clamp(26px,2.6vw,38px)/1 "Noto Serif",serif; color:var(--red); }
@@ -74,8 +87,8 @@
   .mem li { display:flex; gap:10px; align-items:baseline; }
   .mem span { color:#a1a1a6; font:expanded 600 .72em Archivo,sans-serif; letter-spacing:.08em; text-transform:uppercase; min-width:7.4em; text-align:right; }
   .mem b { font-weight:700; white-space:nowrap; }
-  .tm-track { height:300vh; height:300svh; position:relative; }
-  .tm { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(14px,3vh,36px); padding-top:72px; }
+  .tm-track { position:relative; }
+  .tm { min-height:100vh; min-height:100svh; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(14px,3vh,36px); padding-top:72px; }
   .tm-era { font:italic 900 clamp(64px,15vh,190px)/1 "Noto Serif",serif; color:transparent; -webkit-text-stroke:1.5px rgba(245,245,247,.55); white-space:nowrap; }
   .tm-obj { width:min(48vw, 440px); max-height:32vh; object-fit:contain; filter:drop-shadow(0 40px 60px rgba(0,0,0,.7)); }
   .tm-copy { text-align:center; padding:0 24px; }
@@ -122,6 +135,7 @@
   <img class="t1" src="img/text01.png" alt="ARCHITECTURE">
   <img class="t2" src="img/text02.png" alt="PART I — TIME">
   <img class="t3" src="img/text03.png" alt="時代錯誤">
+  <div class="when">17:00 GammaHall</div>
   <div class="scroll-hint">SCROLL<i></i></div>
 </section>
 
@@ -155,6 +169,7 @@
     <img src="img/text03.png" alt="" style="left:5.371%;top:11.068%;width:91.797%">
     <img src="img/text04.png" alt="" style="left:12.891%;top:75.586%;width:75.195%">
     <img src="img/text05.png" alt="" style="left:26.660%;top:81.120%;width:47.266%">
+    <div class="when">17:00 GammaHall</div>
   </div>
 </section>
 </div>
@@ -165,7 +180,7 @@
     <h2>네 시대,<br>네 팀.</h2>
     <p>카세트에서 스트리밍까지. 각자의 시대를 골라 온 네 팀이<br>하나의 무대 위에서 만난다.</p>
   </div>
-  <div class="hl-track" id="hl"><div class="hl">
+  <div class="hl" id="hl">
     <h3>일단 라인업부터.</h3>
     <div class="hl-row" id="hlrow">
       <article class="card"><div class="era">90's</div><img class="logo" src="img/logo01.svg" alt="Tenshi.exe 로고"><ul class="mem"><li><span>Vocal.</span><b>배한나</b></li><li><span>Guitar.</span><b>조담희</b></li><li><span>Guitar.</span><b>최세미</b></li><li><span>Bass.</span><b>박정민</b></li><li><span>Drum.</span><b>백은령</b></li><li><span>Keyboard.</span><b>한수정</b></li></ul></article>
@@ -173,7 +188,8 @@
       <article class="card"><div class="era">10's</div><img class="logo" src="img/logo03.svg" alt="정예은 로고"><ul class="mem"><li><span>Vocal.</span><b>이솔호</b></li><li><span>Guitar.</span><b>김준형</b></li><li><span>Guitar.</span><b>정예은</b></li><li><span>Bass.</span><b>윤지아</b></li><li><span>Drum.</span><b>김영은</b></li><li><span>Keyboard.</span><b>유서린</b></li></ul></article>
       <article class="card"><div class="era">20's</div><img class="logo" src="img/logo04.svg" alt="낙원 로고"><ul class="mem"><li><span>Vocal.</span><b>이승기</b></li><li><span>Vocal.</span><b>윤혜정</b></li><li><span>Guitar.</span><b>강종진</b></li><li><span>Guitar.</span><b>이병권</b></li><li><span>Bass.</span><b>전관덕</b></li><li><span>Drum.</span><b>조준형</b></li></ul></article>
     </div>
-  </div></div>
+    <div class="hl-nav"><button id="hlprev" aria-label="이전 팀">‹</button><div class="dots" id="dots"></div><button id="hlnext" aria-label="다음 팀">›</button></div>
+  </div>
   <div class="tm-track"><div class="tm">
     <div class="tm-era">90's</div>
     <img class="tm-obj" src="img/logo01.svg" alt="Tenshi.exe 로고">
@@ -224,17 +240,14 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const track = document.getElementById("track"), stage = document.getElementById("stage");
 
 if (!reduce) // hero: titles drift up and fade
-  gsap.to("#hero img, #hero .scroll-hint", { yPercent: -60, opacity: 0, stagger: .05, ease: "none",
+  gsap.to("#hero img, #hero .when, #hero .scroll-hint", { yPercent: -60, opacity: 0, stagger: .05, ease: "none",
     scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
 gsap.set("#concrete, #obj12", { opacity: 0 });
 gsap.set(steps[0], { opacity: 1 }); setStep(0);
 els.forEach(e => gsap.set(e.im, { opacity: 0 }));
 buildTiles().then(build);
 
-const TM_REST = 1.7 / 2.7;
-const row = document.getElementById("hlrow"), travel = () => row.scrollWidth - innerWidth;
-const cardStops = () => [...row.children].map(c => gsap.utils.clamp(0, 1, (c.offsetLeft - (innerWidth - c.offsetWidth) / 2) / travel()));
-// teams: page turns dark, headline rises, highlight cards slide sideways, close-ups zoom out
+// teams: page turns dark; sections animate in when reached (time-based), like apple.com
 const ink = "#000", paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
 const hdr = document.querySelector("header");
 ScrollTrigger.create({ trigger: "#teams", start: "top 60%", end: "bottom top",
@@ -242,19 +255,32 @@ ScrollTrigger.create({ trigger: "#teams", start: "top 60%", end: "bottom top",
 gsap.fromTo([document.documentElement, document.body], { backgroundColor: paper }, { backgroundColor: ink, ease: "none",
   scrollTrigger: { trigger: "#teams", start: "top 90%", end: "top 30%", scrub: true } });
 gsap.fromTo([document.documentElement, document.body], { backgroundColor: ink }, { backgroundColor: paper, ease: "none", immediateRender: false,
-  scrollTrigger: { trigger: ".outro", start: "top 90%", end: "top 40%", scrub: true } });
+  scrollTrigger: { trigger: ".outro", start: "top 55%", end: "top 5%", scrub: true } });
+
+// lineup gallery: dots + arrows over a native scroll-snap row
+const row = document.getElementById("hlrow"), cards = [...row.children], dots = document.getElementById("dots");
+cards.forEach((c, i) => { const d = document.createElement("i"); d.onclick = () => go(i); dots.appendChild(d); });
+const cur = () => { const mid = row.scrollLeft + row.clientWidth / 2;
+  return cards.reduce((b, c, i) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[b].offsetLeft + cards[b].offsetWidth / 2 - mid) ? i : b, 0); };
+const go = i => { const c = cards[Math.max(0, Math.min(cards.length - 1, i))]; row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2 }); };
+const sync = () => { const i = cur(); [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+  document.getElementById("hlprev").disabled = i === 0; document.getElementById("hlnext").disabled = i === cards.length - 1; };
+document.getElementById("hlprev").onclick = () => go(cur() - 1);
+document.getElementById("hlnext").onclick = () => go(cur() + 1);
+row.addEventListener("scroll", sync, { passive: true }); sync();
+
 if (!reduce) {
-  gsap.from(".t-intro > *", { opacity: 0, y: 60, stagger: .12, ease: "power2.out",
-    scrollTrigger: { trigger: ".t-intro", start: "top 75%", end: "center center", scrub: true } });
-  gsap.to(row, { x: () => -travel(), ease: "none",
-    scrollTrigger: { trigger: "#hl", start: "top top", end: "bottom bottom", scrub: .5, invalidateOnRefresh: true } });
-  document.querySelectorAll(".tm-track").forEach(tr => { // rests at TM_REST (everything visible)
+  const reveal = (targets, trigger, vars) => gsap.from(targets, { opacity: 0, y: 50, duration: 1, ease: "power3.out", ...vars,
+    scrollTrigger: { trigger, start: "top 70%", toggleActions: "play none none reverse" } });
+  reveal(".t-intro > *", ".t-intro", { stagger: .12 });
+  reveal([".hl h3", "#hlrow", ".hl-nav"], "#hl", { stagger: .1 });
+  document.querySelectorAll(".tm-track").forEach(tr => {
     const q = gsap.utils.selector(tr);
-    gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: tr, start: "top top", end: "bottom bottom", scrub: .5 } })
-      .fromTo(q(".tm-obj"), { scale: 2.1, opacity: .25 }, { scale: 1, opacity: 1, duration: 1 }, 0)
-      .fromTo(q(".tm-era"), { xPercent: 18, opacity: 0 }, { xPercent: -18, opacity: 1, duration: 1.6 }, 0)
-      .fromTo(q(".tm-copy > *"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .08, duration: .4 }, .55)
-      .to(q(".tm-era, .tm-obj, .tm-copy"), { opacity: 0, y: "-=6vh", duration: .3 }, 2.4); // hold 1.0-2.4
+    gsap.timeline({ scrollTrigger: { trigger: tr, start: "top 75%", toggleActions: "play none none reverse" } })
+      .from(q(".tm-era"), { opacity: 0, xPercent: 10, duration: .55, ease: "power3.out" }, 0)
+      .from(q(".tm-obj"), { opacity: 0, scale: 1.25, duration: .55, ease: "power3.out" }, .05)
+      .from(q(".tm-copy > *"), { opacity: 0, y: 24, stagger: .05, duration: .4, ease: "power2.out" }, .2);
+    gsap.fromTo(q(".tm-era"), { x: 40 }, { x: -40, ease: "none", scrollTrigger: { trigger: tr, start: "top bottom", end: "bottom top", scrub: true } });
   });
 }
 
@@ -305,7 +331,7 @@ function build(tiles) {
   gsap.set(tiles.map(t => t.d), { opacity: 0 });
 
   // sketch -> concrete -> elements -> poster, scrubbed by scroll
-  const L = [0, 3.4, 6.35]; // concrete 0-2.2, hold, elements, hold, poster
+  const L = [0, 2.2, 3.95]; // concrete, elements, poster
   const H = .8; // hold on the sketch before building starts
   const tl = gsap.timeline({ paused: true, defaults: { ease: "none" },
     onUpdate: () => { const t = tl.time() - H; setStep(t < .05 ? 0 : t <= L[1] ? 1 : 2); } });
@@ -325,37 +351,27 @@ function build(tiles) {
   tl.to(".copy, .guide-v", { opacity: 0, duration: .4 }, L[2])
     .to("#building", { scale: () => slot().s, x: () => slot().x, y: () => slot().y, duration: 1, ease: "power2.inOut" }, L[2])
     .to("#pbg", { opacity: 1, duration: .8 }, L[2] + .1)
-    .to("#ptop img", { opacity: 1, duration: .6, stagger: .08 }, L[2] + .55);
-  tl.shiftChildren(H).to({}, { duration: 1 }); // hold on the poster at the end
-  // resting points: sketch, concrete done, elements done, poster done (scroll settles here)
-  [0, H + 2.25, H + L[1] + 1.75, H + L[2] + 1.5].forEach((t, i) => tl.addLabel("rest" + i, t));
+    .to("#ptop > *", { opacity: 1, duration: .6, stagger: .08 }, L[2] + .55);
+  tl.shiftChildren(H);
+  const stops = [H, H + 2.2, H + L[1] + 1.75, tl.duration()]; // sketch / concrete / elements / poster
+  tl.time(H);
 
   if (reduce) { tl.progress(1); return; }
-  // scrubbed by scroll while the sticky stage is in view
-  ScrollTrigger.create({ trigger: track, start: "top top", end: "bottom bottom", scrub: .6, animation: tl });
-
-  // page-wide resting points: each scroll gesture settles on the next one so every state can be read.
-  // sketch / concrete / elements / poster, lineup intro, each card, each team's setlist, end of page.
-  const top = el => el.getBoundingClientRect().top + scrollY, span = el => el.offsetHeight - innerHeight;
-  const rests = () => {
-    const pts = [0], T = tl.duration();
-    [0, 1, 2, 3].forEach(i => pts.push(top(track) + tl.labels["rest" + i] / T * span(track)));
-    const intro = document.querySelector(".t-intro");
-    pts.push(top(intro) + (intro.offsetHeight - innerHeight) / 2);
-    const hl = document.getElementById("hl");
-    cardStops().forEach(v => pts.push(top(hl) + v * span(hl)));
-    document.querySelectorAll(".tm-track").forEach(tr => pts.push(top(tr) + TM_REST * span(tr)));
-    pts.push(ScrollTrigger.maxScroll(window));
-    return pts.sort((a, b) => a - b);
+  // free scroll (no snapping). the sticky stage is split into 4 zones; reaching a zone plays that step
+  // at its own pace, so a fast or slow scroll never distorts the build, and each state rests while you read.
+  let target = 0, run;
+  const goTo = i => {
+    if (i === target) return;
+    const back = i < target; target = i; run && run.kill();
+    run = tl.tweenTo(stops[i], { duration: Math.max(.5, Math.abs(tl.time() - stops[i]) * (back ? .45 : 1)), ease: "power1.inOut" });
   };
-  let dir = 1;
-  ScrollTrigger.create({ start: 0, end: "max", onUpdate: s => { dir = s.direction; },
-    snap: { snapTo: v => {
-      const max = ScrollTrigger.maxScroll(window), y = v * max, pts = rests();
-      if (pts.some(p => Math.abs(p - y) < 4)) return v; // already resting
-      const t = dir > 0 ? pts.find(p => p > y) : pts.slice().reverse().find(p => p < y);
-      return (t ?? y) / max;
-    }, duration: { min: .3, max: .9 }, delay: .12, ease: "power2.inOut", inertia: false } });
+  ScrollTrigger.create({ trigger: track, start: "top top", end: "bottom bottom",
+    onUpdate: s => goTo(Math.min(3, Math.floor(s.progress * 4 + .15))) });
+  // exit gate: a hard flick can't carry you past the building before the poster has finished assembling
+  const trackEnd = () => track.offsetTop + track.offsetHeight - innerHeight;
+  addEventListener("scroll", () => {
+    if (target === 3 && tl.time() < stops[3] - .05 && scrollY > trackEnd() + 2) scrollTo(0, trackEnd());
+  }, { passive: true });
   addEventListener("load", () => ScrollTrigger.refresh());
 }
 </script>

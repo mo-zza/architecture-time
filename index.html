@@ -70,7 +70,7 @@
   .card { flex-direction:column; gap:clamp(16px,2.4vh,28px); padding:32px; }
   .card .era { font:italic 900 clamp(26px,2.6vw,38px)/1 "Noto Serif",serif; color:var(--red); }
   .card .logo { width:min(72%, 480px); height:auto; max-height:50%; object-fit:contain; }
-  .mem { list-style:none; display:grid; grid-template-rows:repeat(3,auto); grid-auto-flow:column; gap:14px clamp(36px,5vw,72px); font-size:clamp(16px,1.7vw,23px); }
+  .mem { list-style:none; display:grid; grid-template-columns:auto auto; gap:14px clamp(36px,5vw,72px); font-size:clamp(16px,1.7vw,23px); }
   .mem li { display:flex; gap:10px; align-items:baseline; }
   .mem span { color:#a1a1a6; font:expanded 600 .72em Archivo,sans-serif; letter-spacing:.08em; text-transform:uppercase; min-width:7.4em; text-align:right; }
   .mem b { font-weight:700; white-space:nowrap; }
@@ -84,7 +84,7 @@
   .setlist li::before { content:counter(n, decimal-leading-zero); font:expanded 600 12px Archivo; color:var(--red); letter-spacing:1px; }
   .setlist em { font-style:normal; color:#a1a1a6; }
   .setlist span, .setlist em { white-space:nowrap; }
-  .setlist.two { grid-auto-flow:column; column-gap:clamp(28px,4vw,64px); }
+  .setlist.two { grid-template-columns:auto auto; column-gap:clamp(28px,4vw,64px); }
   .setlist.two li { justify-content:flex-start; }
   .setlist em::before { content:"— "; }
   header { transition:background .4s, color .4s, border-color .4s; }
@@ -101,7 +101,7 @@
     .tm { gap:14px; }
     .tm-era { font-size:min(22vw, 12vh); }
     .tm-obj { width:min(64vw, 300px); max-height:28vh; }
-    .setlist, .setlist.two { grid-auto-flow:row; grid-template-rows:none !important; gap:6px; font-size:15px; text-align:left; }
+    .setlist, .setlist.two { grid-template-columns:1fr; gap:6px; font-size:15px; text-align:left; }
     .setlist li, .setlist.two li { justify-content:flex-start; flex-wrap:wrap; column-gap:10px; row-gap:0; }
     .setlist li::before { flex:0 0 22px; }
   }
@@ -171,7 +171,7 @@
       <article class="card"><div class="era">90's</div><img class="logo" src="img/logo01.svg" alt="Tenshi.exe 로고"><ul class="mem"><li><span>Vocal.</span><b>배한나</b></li><li><span>Guitar.</span><b>조담희</b></li><li><span>Guitar.</span><b>최세미</b></li><li><span>Bass.</span><b>박정민</b></li><li><span>Drum.</span><b>백은령</b></li><li><span>Keyboard.</span><b>한수정</b></li></ul></article>
       <article class="card"><div class="era">00's</div><img class="logo" src="img/logo02.webp" alt="김00 로고"><ul class="mem"><li><span>Vocal.</span><b>김우중</b></li><li><span>Guitar.</span><b>하재우</b></li><li><span>Guitar.</span><b>이민상</b></li><li><span>Bass.</span><b>임효빈</b></li><li><span>Drum.</span><b>임태준</b></li></ul></article>
       <article class="card"><div class="era">10's</div><img class="logo" src="img/logo03.svg" alt="정예은 로고"><ul class="mem"><li><span>Vocal.</span><b>이솔호</b></li><li><span>Guitar.</span><b>김준형</b></li><li><span>Guitar.</span><b>정예은</b></li><li><span>Bass.</span><b>윤지아</b></li><li><span>Drum.</span><b>김영은</b></li><li><span>Keyboard.</span><b>유서린</b></li></ul></article>
-      <article class="card"><div class="era">20's</div><img class="logo" src="img/logo04.svg" alt="낙원 로고"><ul class="mem"><li><span>Vocal.</span><b>이승기</b></li><li><span>Guitar.</span><b>강종진</b></li><li><span>Bass.</span><b>전관덕</b></li><li><span>Vocal.</span><b>윤혜정</b></li><li><span>Guitar.</span><b>이병권</b></li><li><span>Drum.</span><b>조준형</b></li></ul></article>
+      <article class="card"><div class="era">20's</div><img class="logo" src="img/logo04.svg" alt="낙원 로고"><ul class="mem"><li><span>Vocal.</span><b>이승기</b></li><li><span>Vocal.</span><b>윤혜정</b></li><li><span>Guitar.</span><b>강종진</b></li><li><span>Guitar.</span><b>이병권</b></li><li><span>Bass.</span><b>전관덕</b></li><li><span>Drum.</span><b>조준형</b></li></ul></article>
     </div>
   </div></div>
   <div class="tm-track"><div class="tm">
@@ -182,17 +182,17 @@
   <div class="tm-track"><div class="tm">
     <div class="tm-era">00's</div>
     <img class="tm-obj" src="img/logo02.webp" alt="김00 로고">
-    <div class="tm-copy"><div class="eb">SETLIST</div><ol class="setlist two" style="grid-template-rows:repeat(3,auto)"><li><span>마술</span><em>쏜애플</em></li><li><span>Trouble Makers</span><em>칵스</em></li><li><span>더는 사랑노래 못쓰겠다</span><em>몽니</em></li><li><span>파도</span><em>새소년</em></li><li><span>빨간피터</span><em>쏜애플</em></li><li><span>토요일밤이좋아</span><em>로맨틱펀치</em></li></ol></div>
+    <div class="tm-copy"><div class="eb">SETLIST</div><ol class="setlist two"><li><span>마술</span><em>쏜애플</em></li><li><span>Trouble Makers</span><em>칵스</em></li><li><span>더는 사랑노래 못쓰겠다</span><em>몽니</em></li><li><span>파도</span><em>새소년</em></li><li><span>빨간피터</span><em>쏜애플</em></li><li><span>토요일밤이좋아</span><em>로맨틱펀치</em></li></ol></div>
   </div></div>
   <div class="tm-track"><div class="tm">
     <div class="tm-era">10's</div>
     <img class="tm-obj" src="img/logo03.svg" alt="정예은 로고">
-    <div class="tm-copy"><div class="eb">SETLIST</div><ol class="setlist two" style="grid-template-rows:repeat(4,auto)"><li><span>고백</span><em>델리스파이스</em></li><li><span>항상 엔진을 켜둘게</span><em>델리스파이스</em></li><li><span>밤이 깊었네</span><em>크라잉넛</em></li><li><span>스마일 보이</span><em>이승기</em></li><li><span>우리의 꿈</span><em>코요태</em></li><li><span>네모의 꿈</span><em>정예은</em></li><li><span>이젠 그만 날 놔줘</span><em>정예은</em></li></ol></div>
+    <div class="tm-copy"><div class="eb">SETLIST</div><ol class="setlist two"><li><span>고백</span><em>델리스파이스</em></li><li><span>항상 엔진을 켜둘게</span><em>델리스파이스</em></li><li><span>밤이 깊었네</span><em>크라잉넛</em></li><li><span>스마일 보이</span><em>이승기</em></li><li><span>우리의 꿈</span><em>코요태</em></li><li><span>네모의 꿈</span><em>정예은</em></li><li><span>이젠 그만 날 놔줘</span><em>정예은</em></li></ol></div>
   </div></div>
   <div class="tm-track"><div class="tm">
     <div class="tm-era">20's</div>
     <img class="tm-obj" src="img/logo04.svg" alt="낙원 로고">
-    <div class="tm-copy"><div class="eb">SETLIST</div><ol class="setlist two" style="grid-template-rows:repeat(4,auto)"><li><span>차우차우 (인트로)</span><em>델리스파이스</em></li><li><span>습관</span><em>롤러코스터</em></li><li><span>가까이하고싶은 그대</span><em>나미</em></li><li><span>마루노우치새디스틱</span><em>동경사변</em></li><li><span>Don&#x27;t Cry</span><em>Guns N&#x27; Roses</em></li><li><span>Smells Like Teen Spirit</span><em>Nirvana</em></li><li><span>Karma Police</span><em>Radiohead</em></li><li><span>모닝글로리</span><em>오아시스</em></li></ol></div>
+    <div class="tm-copy"><div class="eb">SETLIST</div><ol class="setlist two"><li><span>차우차우 (인트로)</span><em>델리스파이스</em></li><li><span>습관</span><em>롤러코스터</em></li><li><span>가까이하고싶은 그대</span><em>나미</em></li><li><span>마루노우치새디스틱</span><em>동경사변</em></li><li><span>Don&#x27;t Cry</span><em>Guns N&#x27; Roses</em></li><li><span>Smells Like Teen Spirit</span><em>Nirvana</em></li><li><span>Karma Police</span><em>Radiohead</em></li><li><span>모닝글로리</span><em>오아시스</em></li></ol></div>
   </div></div>
 </section>
 

@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARCHITECTURE — 時代錯誤</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;900&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,600;125,700;125,800;125,900&family=Noto+Serif:ital,wght@1,800;1,900&family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root { --paper:#ECE2D0; --ink:#1C1917; --red:#C7331F; --mute:#6B6359; --line:rgba(28,25,23,.22); }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { background:var(--paper); }
-  body { background:var(--paper); color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; overflow-x:hidden; overflow-x:clip; }
+  body { background:var(--paper); color:var(--ink); font-family:"Noto Serif KR",serif; overflow-x:hidden; overflow-x:clip; }
   img { display:block; user-select:none; -webkit-user-drag:none; }
 
   header { position:fixed; inset:0 0 auto 0; height:72px; display:flex; align-items:center; justify-content:space-between;
     padding:0 64px; background:var(--paper); border-bottom:1px solid var(--line); z-index:50; }
-  .logo { font:900 16px/1 Archivo,sans-serif; letter-spacing:3px; }
-  .part { font:500 13px/1 Archivo,sans-serif; letter-spacing:2px; color:var(--mute); }
+  .logo { font:expanded 900 16px/1 Archivo,sans-serif; letter-spacing:3px; }
+  .part { font:expanded 500 13px/1 Archivo,sans-serif; letter-spacing:2px; color:var(--mute); }
 
   /* hero */
   .hero { height:100vh; height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; position:relative; }
   .hero .t1 { width:min(560px,70vw); } .hero .t2 { width:min(380px,48vw); } .hero .t3 { width:min(820px,88vw); margin-top:8px; }
-  .scroll-hint { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); font:600 11px Archivo; letter-spacing:3px; color:var(--mute); text-align:center; }
+  .scroll-hint { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); font:expanded 600 11px Archivo; letter-spacing:3px; color:var(--mute); text-align:center; }
   .scroll-hint i { display:block; width:1px; height:36px; background:var(--mute); margin:10px auto 0; transform-origin:top; animation:hint 1.8s ease-in-out infinite; }
   @keyframes hint { 0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(0); transform-origin:bottom} }
 
@@ -32,7 +32,7 @@
   .stage-inner { position:absolute; inset:72px 0 0 0; display:grid; grid-template-columns:minmax(300px,34%) 1fr; align-items:center; padding:0 64px; }
   .copy { position:relative; height:360px; }
   .step { position:absolute; inset:0; opacity:0; }
-  .step .eb { font:600 13px Archivo; letter-spacing:2.5px; color:var(--red); }
+  .step .eb { font:expanded 600 13px Archivo; letter-spacing:2.5px; color:var(--red); }
   .step h2 { font:900 clamp(52px,6vw,84px)/1.1 "Noto Serif KR",serif; margin:14px 0 22px; }
   .step p { font-size:17px; line-height:30px; color:var(--mute); max-width:340px; white-space:pre-line; }
   .progress { position:absolute; left:0; bottom:-40px; display:flex; gap:12px; }
@@ -54,34 +54,34 @@
   #pbg { z-index:0; } .stage-inner { z-index:1; } #ptop { z-index:2; opacity:1; } #ptop img { opacity:0; }
   .guide-v { position:absolute; top:0; bottom:0; left:calc(34% + 8px); width:1px; background:var(--line); opacity:.5; }
 
-  .outro { height:60vh; display:flex; align-items:center; justify-content:center; font:500 12px Archivo; letter-spacing:2px; color:var(--mute); border-top:1px solid var(--line); }
+  .outro { height:60vh; display:flex; align-items:center; justify-content:center; font:expanded 500 12px Archivo; letter-spacing:2px; color:var(--mute); border-top:1px solid var(--line); }
 
   /* teams (dark, Apple-style) */
   .teams { color:#f5f5f7; }
-  .teams .eb { font:600 13px Archivo; letter-spacing:2.5px; color:#a1a1a6; }
+  .teams .eb { font:expanded 600 13px Archivo; letter-spacing:2.5px; color:#a1a1a6; }
   .t-intro { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:120px 24px; }
   .t-intro h2 { font:900 clamp(56px,9vw,128px)/1.08 "Noto Serif KR",serif; margin:18px 0 28px; }
   .t-intro p { font-size:clamp(16px,1.5vw,21px); line-height:1.6; color:#a1a1a6; }
   .hl-track { height:320vh; height:320svh; position:relative; }
   .hl { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:36px; padding-top:72px; }
-  .hl h3 { font:700 clamp(32px,4vw,56px)/1.1 "Noto Sans KR",sans-serif; padding:0 max(24px, calc((100vw - 1200px) / 2)); }
+  .hl h3 { font:900 clamp(34px,4.4vw,60px)/1.1 "Noto Serif KR",serif; padding:0 max(24px, calc((100vw - 1200px) / 2)); }
   .hl-row { display:flex; gap:24px; padding:0 max(24px, calc((100vw - 1200px) / 2)); will-change:transform; }
-  .card { flex:0 0 min(78vw, 820px); height:min(62vh, 560px); height:min(62svh, 560px); border-radius:28px; background:#1d1d1f; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .card { flex:0 0 min(80vw, 860px); height:min(70vh, 660px); height:min(70svh, 660px); border-radius:28px; background:#1d1d1f; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
   .card { flex-direction:column; gap:clamp(16px,2.4vh,28px); padding:32px; }
-  .card .era { font:600 14px Archivo; letter-spacing:3px; color:var(--red); }
-  .card .logo { width:min(60%, 360px); height:auto; max-height:28%; object-fit:contain; }
-  .mem { list-style:none; display:grid; grid-template-rows:repeat(3,auto); grid-auto-flow:column; gap:12px clamp(28px,4vw,56px); font-size:clamp(14px,1.3vw,17px); }
+  .card .era { font:italic 900 clamp(26px,2.6vw,38px)/1 "Noto Serif",serif; color:var(--red); }
+  .card .logo { width:min(72%, 480px); height:auto; max-height:50%; object-fit:contain; }
+  .mem { list-style:none; display:grid; grid-template-rows:repeat(3,auto); grid-auto-flow:column; gap:14px clamp(36px,5vw,72px); font-size:clamp(16px,1.7vw,23px); }
   .mem li { display:flex; gap:10px; align-items:baseline; }
-  .mem span { color:#a1a1a6; font-family:Archivo,sans-serif; min-width:5.2em; text-align:right; }
-  .mem b { font-weight:500; }
+  .mem span { color:#a1a1a6; font:expanded 600 .72em Archivo,sans-serif; letter-spacing:.08em; text-transform:uppercase; min-width:7.4em; text-align:right; }
+  .mem b { font-weight:700; }
   .tm-track { height:240vh; height:240svh; position:relative; }
   .tm { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(14px,3vh,36px); padding-top:72px; }
-  .tm-era { font:900 italic clamp(64px,15vh,190px)/1 Archivo,sans-serif; color:transparent; -webkit-text-stroke:1.5px rgba(245,245,247,.55); white-space:nowrap; }
-  .tm-obj { width:min(48vw, 440px); max-height:26vh; object-fit:contain; filter:drop-shadow(0 40px 60px rgba(0,0,0,.7)); }
+  .tm-era { font:italic 900 clamp(64px,15vh,190px)/1 "Noto Serif",serif; color:transparent; -webkit-text-stroke:1.5px rgba(245,245,247,.55); white-space:nowrap; }
+  .tm-obj { width:min(48vw, 440px); max-height:32vh; object-fit:contain; filter:drop-shadow(0 40px 60px rgba(0,0,0,.7)); }
   .tm-copy { text-align:center; padding:0 24px; }
-  .setlist { list-style:none; counter-reset:n; margin-top:14px; display:grid; gap:8px; font-size:clamp(14px,1.4vw,18px); }
+  .setlist { list-style:none; counter-reset:n; margin-top:14px; display:grid; gap:8px; font-size:clamp(15px,1.5vw,20px); }
   .setlist li { counter-increment:n; display:flex; gap:12px; justify-content:center; align-items:baseline; }
-  .setlist li::before { content:counter(n, decimal-leading-zero); font:600 12px Archivo; color:var(--red); letter-spacing:1px; }
+  .setlist li::before { content:counter(n, decimal-leading-zero); font:expanded 600 12px Archivo; color:var(--red); letter-spacing:1px; }
   .setlist em { font-style:normal; color:#a1a1a6; }
   .setlist.two { grid-auto-flow:column; column-gap:clamp(28px,4vw,64px); }
   .setlist.two li { justify-content:flex-start; }
@@ -153,7 +153,7 @@
     <h3>일단 라인업부터.</h3>
     <div class="hl-row" id="hlrow">
       <article class="card"><div class="era">90's</div><img class="logo" src="img/logo01.svg" alt="Tenshi.exe 로고"><ul class="mem"><li><span>Vocal.</span><b>배한나</b></li><li><span>Guitar.</span><b>조담희</b></li><li><span>Guitar.</span><b>최세미</b></li><li><span>Bass.</span><b>박정민</b></li><li><span>Drum.</span><b>백은령</b></li><li><span>Keyboard.</span><b>한수정</b></li></ul></article>
-      <article class="card"><div class="era">00's</div><img class="logo" src="img/logo02.svg" alt="김00 로고"><ul class="mem"><li><span>Vocal.</span><b>김우중</b></li><li><span>Guitar.</span><b>하재우</b></li><li><span>Guitar.</span><b>이민상</b></li><li><span>Bass.</span><b>임효빈</b></li><li><span>Drum.</span><b>임태준</b></li></ul></article>
+      <article class="card"><div class="era">00's</div><img class="logo" src="img/logo02.webp" alt="김00 로고"><ul class="mem"><li><span>Vocal.</span><b>김우중</b></li><li><span>Guitar.</span><b>하재우</b></li><li><span>Guitar.</span><b>이민상</b></li><li><span>Bass.</span><b>임효빈</b></li><li><span>Drum.</span><b>임태준</b></li></ul></article>
       <article class="card"><div class="era">10's</div><img class="logo" src="img/logo03.svg" alt="정예은 로고"><ul class="mem"><li><span>Vocal.</span><b>—</b></li><li><span>Guitar.</span><b>—</b></li><li><span>Guitar.</span><b>—</b></li><li><span>Bass.</span><b>—</b></li><li><span>Drum.</span><b>—</b></li><li><span>Keyboard.</span><b>—</b></li></ul></article>
       <article class="card"><div class="era">20's</div><img class="logo" src="img/logo04.svg" alt="낙원 로고"><ul class="mem"><li><span>Vocal.</span><b>—</b></li><li><span>Guitar.</span><b>—</b></li><li><span>Guitar.</span><b>—</b></li><li><span>Bass.</span><b>—</b></li><li><span>Drum.</span><b>—</b></li><li><span>Keyboard.</span><b>—</b></li></ul></article>
     </div>
@@ -165,7 +165,7 @@
   </div></div>
   <div class="tm-track"><div class="tm">
     <div class="tm-era">00's</div>
-    <img class="tm-obj" src="img/logo02.svg" alt="김00 로고">
+    <img class="tm-obj" src="img/logo02.webp" alt="김00 로고">
     <div class="tm-copy"><div class="eb">SETLIST</div><ol class="setlist two" style="grid-template-rows:repeat(3,auto)"><li><span>마술</span><em>쏜애플</em></li><li><span>Trouble Makers</span><em>칵스</em></li><li><span>더는 사랑노래 못쓰겠다</span><em>몽니</em></li><li><span>파도</span><em>새소년</em></li><li><span>빨간피터</span><em>쏜애플</em></li><li><span>토요일밤이좋아</span><em>로맨틱펀치</em></li></ol></div>
   </div></div>
   <div class="tm-track"><div class="tm">
